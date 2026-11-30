@@ -125,7 +125,7 @@ FROM city_rev;
 
 
 -- INSIGHTS
--- 1. Surge rides have the same average fare (Rs 143) as normal rides, so surge is not adding revenue.
+-- 1. Surge rides have the same average fare (Rs 143) as normal rides, so surge is not adding revenue,the surge logic should be reviewed.
 -- 2. Cancellations and no-driver cases lose about Rs 7.78 lakh in fare value.
 -- 3. 949 completed rides had failed payments (Rs 1.34 lakh at risk); a payment retry flow can recover this.
 -- 4. About 77% of customers are repeat customers (5,578 of 7,254).
