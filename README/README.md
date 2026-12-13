@@ -1,4 +1,4 @@
-# Uber Ride Analysis using SQL
+# Uber Ride Analysis using MySQL
 
 SQL analysis of a **synthetic** ride-hailing dataset (not real Uber data) using MySQL Workbench.
 
