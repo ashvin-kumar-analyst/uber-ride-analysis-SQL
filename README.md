@@ -1,40 +1,34 @@
-# Uber Ride Analysis with MySQL
+# Uber Ride Analysis using MySQL
 
-**Ashvin Kumar** · MySQL 8 · MySQL Workbench
+SQL analysis of a **synthetic** ride-hailing dataset (not real Uber data) using MySQL Workbench.
 
-I analysed 25,000 ride requests across 10 Indian cities to see where trips fell through, how often payments failed after completion, and how many customers returned. The dataset covers January–December 2025 and is synthetic. It represents a ride-hailing scenario, not Uber’s actual operations.
+## Dataset
+- 5 tables: customers (8,000), drivers (3,000), rides (25,000), payments (25,000), complaints (900)
+- 10 Indian cities, rides from Jan to Dec 2025
 
-[Business queries](SQL/Uber%20business%20insights.sql) · [Results screenshots](Screenshots/) · [CSV files](DATA/)
+## What I did
+1. **Data cleaning** (`sql/Tab1_Data_Cleaning.sql`): checked NULLs, duplicates, text values and invalid numbers across 5 tables, converted date columns, built 5 cleaned views.
+2. **Query practice** (`sql/Tab2_Query_Practice.sql`): 15 questions on SELECT, WHERE, GROUP BY, HAVING, IN, BETWEEN and LEFT JOIN.
+3. **Business insights** (`sql/Tab3_Business_Insights.sql`): 11 questions using JOINs, CASE, CTEs and the RANK window function.
 
 ## Key findings
+- Surge rides have the same average fare (about Rs 143) as normal rides, so surge is not adding revenue.
+- Cancelled and no-driver rides lose about Rs 7.78 lakh in fare value (about 28% of earned revenue).
+- 949 completed rides had failed payments (about Rs 1.34 lakh at risk).
+- About 77% of customers are repeat customers (5,578 of 7,254); Regular customers bring the most revenue.
+- Short trips (up to 3 km) earn Rs 31.97/km vs Rs 17.57/km above 15 km.
 
-| Business question | Result | Suggested next step |
-|---|---|---|
-| How much money was at risk after rides ended? | 949 completed rides had failed payments totalling about ₹1.34 lakh. | Test payment retries and track how much is recovered. |
-| What was the value of unfulfilled requests? | Cancellations and requests without a driver accounted for about ₹7.78 lakh in potential fares. | Break these requests down by city and time to identify gaps in driver availability. |
-| How often did customers return? | 5,578 of 7,254 customers with a completed ride took at least two, about 77%. | Compare repeat rates by the month of each customer’s first trip. |
-| Did surge rides have higher fares? | Both groups averaged about ₹143 per ride. | Compare similar routes, distances and times before drawing conclusions about pricing. |
-| How did fares vary with distance? | Completed trips up to 3 km earned ₹31.97/km versus ₹17.57/km for trips over 15 km. | Include driver time and costs before comparing profitability. |
+## Data note
+One ride has 0 km distance but is marked Completed. I noted it and left it unchanged (1 of 25,000 rows).
 
-The two payment figures answer different questions. The ₹1.34 lakh relates to services already delivered. The ₹7.78 lakh estimates fares for rides that never happened. Adding them together would overstate the amount available for payment recovery.
+## Tools
+MySQL 8, MySQL Workbench
 
-## Explore the analysis
+## Project structure
+```
+sql/          -> 3 SQL files (cleaning, practice, business insights)
+data/         -> 5 CSV files
+screenshots/  -> result screenshots
+```
 
-1. [Data cleaning](SQL/Uber%20datasetclean.sql) checks row counts, missing values, duplicates and dates across five tables. One completed ride has a recorded distance of zero and was retained.
-2. [Practice queries](SQL/Uber%20data%20clean%20querytab.sql) explore ride distances, customer segments and driver ratings using filters, joins and aggregations.
-3. [Business analysis](SQL/Uber%20business%20insights.sql) answers 11 questions. Query 5 joins payments to completed rides, query 10 uses a CTE to count repeat customers, and query 11 ranks cities by completed fare value using `RANK()`.
-
-## Run locally
-
-1. Download the repository and create a fresh MySQL 8 database named `uber_analytics`.
-2. In MySQL Workbench, import the five [CSV files](DATA/) into tables named after their filenames. Check the row counts against the table below.
-3. Run the cleaning script on the working copy. It changes column types. Then run the practice and business queries individually in Workbench.
-4. Compare the outputs with the [saved results](Screenshots/).
-
-| Table | Expected rows |
-|---|---:|
-| customers | 8,000 |
-| drivers | 3,000 |
-| rides | 25,000 |
-| payments | 25,000 |
-| complaints | 900 |
+Built as a learning project; queries reviewed and verified against the dataset.
